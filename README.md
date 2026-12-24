@@ -12,7 +12,7 @@ A **single-file, offline-friendly Cantonese listening flashcard app** with **1,8
 
 **Export vocabulary:** [Download the v4.0 master CSV](downloads/cantonese_master_v4_0.csv). It contains 1,816 rows and columns `Deck`, `English`, `Jyutping`, `Chinese`, `Confidence`, `Note`, and `Card ID`.
 
-**Customize your own copy using ChatGPT:** Download [CHATGPT_HANDOFF.md](docs/CHATGPT_HANDOFF.md) along with the HTML and CSV. Upload all three in a new ChatGPT conversation and ask ChatGPT to follow the handoff guide. The guide explains safe feature changes and vocabulary updates. Each person can keep their own version and progress.
+**Customize your own copy using ChatGPT:** Download [CHATGPT_HANDOFF.md](docs/CHATGPT_HANDOFF.md) along with the HTML and CSV. Upload all three in a new ChatGPT conversation and ask ChatGPT to follow the handoff guide. The guide explains safe feature changes and vocabulary updates. Each person can keep their own version and progress, change and add features, and change and add vocabulary!
 
 ## Features
 
