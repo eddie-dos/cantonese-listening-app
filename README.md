@@ -4,6 +4,8 @@ A free, **downloadable Cantonese listening flashcard app** for practicing everyd
 
 The app is a **single HTML file**. Download it, open it in a browser, listen to a word or sentence, reveal its meaning, and rate how well you understood it. **No account, server, installation, API key, or command line is required.** Audio playback requires a compatible Cantonese voice available to your browser/device.
 
+The app and the vocabulary can be customizable using ChatGPT. One can upload the necessary files available in this repo to a ChatGPT conversation to update the app. There, you can change features, add new vocabulary words and phrases suited to your personal interests, and still maintain your progress. Please see **Customize your own version using ChatGPT** section below. 
+
 ## Download and start studying
 
 **[Download the Cantonese Listening Trainer (v4.0)](downloads/cantonese_listening_trainer_v4_0.html)**
