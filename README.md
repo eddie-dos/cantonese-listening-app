@@ -1,72 +1,81 @@
 # Cantonese Listening Trainer 🎧
 
-A **single-file, offline-friendly Cantonese listening flashcard app** with **1,816 cards** in **22 topic categories** (v4.0). Listen to a Hong Kong Cantonese voice, try to understand the audio, reveal the Jyutping, Traditional Chinese characters, and English meaning, then rate your confidence.
+A free, **downloadable Cantonese listening flashcard app** for practicing everyday Hong Kong Cantonese. Version **4.0** contains **1,816 cards across 22 categories**, with Traditional Chinese characters, Jyutping, and English meanings.
 
-**No account, API key, build process, or server is needed to use the downloaded HTML.** Cantonese speech playback depends on your device/browser having a compatible voice installed.
+The app is a **single HTML file**. Download it, open it in a browser, listen to a word or sentence, reveal its meaning, and rate how well you understood it. **No account, server, installation, API key, or command line is required.** Audio playback requires a compatible Cantonese voice available to your browser/device.
 
-## Start using it
+## Download and start studying
 
-**Online (after GitHub Pages is enabled):** `https://YOUR_USERNAME.github.io/cantonese-listening-trainer/` — replace `YOUR_USERNAME` with the repository owner's username.
+**[Download the Cantonese Listening Trainer (v4.0)](downloads/cantonese_listening_trainer_v4_0.html)**
 
-**Download and use offline:** [Download the v4.0 HTML trainer](downloads/cantonese_listening_trainer_v4_0.html). Save it and open it in a browser. The vocabulary is already inside the HTML; there is no need to import the CSV.
+1. Click the link above, then use GitHub's **Download raw file** button (or the download icon) to save the `.html` file.
+2. Open the downloaded HTML file in your browser. All vocabulary is already included.
+3. Choose a **Deck Category**, **Study Mode**, and **Confidence** filter, then start listening.
+4. Reveal the answer and rate your understanding from **1 (Missed)** to **5 (Easy)**.
+5. Export your progress as a JSON file regularly to keep a backup.
 
-**Export vocabulary:** [Download the v4.0 master CSV](downloads/cantonese_master_v4_0.csv). It contains 1,816 rows and columns `Deck`, `English`, `Jyutping`, `Chinese`, `Confidence`, `Note`, and `Card ID`.
+> **Audio note:** The app uses speech voices available through your browser and operating system. A compatible Cantonese/Hong Kong voice is needed for playback; not every device has one by default. The app does not replace a missing Cantonese voice with an English or Mandarin voice.
 
-**Customize your own copy using ChatGPT:** Download [CHATGPT_HANDOFF.md](docs/CHATGPT_HANDOFF.md) along with the HTML and CSV. Upload all three in a new ChatGPT conversation and ask ChatGPT to follow the handoff guide. The guide explains safe feature changes and vocabulary updates. Each person can keep their own version and progress, change and add features, and change and add vocabulary!
+### Other downloads
+
+- **[Master vocabulary CSV (v4.0)](downloads/cantonese_master_v4_0.csv)** — all 1,816 entries, with English, Jyutping, Chinese, and stable card IDs. This is for reference and customization; **you do not need to import it to use the app**.
+- **[ChatGPT customization and maintenance guide](docs/CHATGPT_HANDOFF.md)** — instructions for adding vocabulary, editing features, and safely creating your own version.
 
 ## Features
 
-- **Chinese-character text-to-speech**, using installed compatible Cantonese/Hong Kong browser voices; supports the relevant voice formats used on Mac and Android. Does not send Jyutping to the speech engine.
-- **Listen first, then reveal** Traditional Chinese, Jyutping, and English.
-- **Five confidence ratings:** Missed, Hard, Somewhat, Good, Easy. Rating advances to another card.
-- **Deck Category → Study Mode → Confidence** study filters.
-- **Search all cards** by partial English, Jyutping, or Chinese characters; listen to or study a search result.
-- **Progress by Deck Category** with stacked bars in five rating colors plus light gray for unreviewed cards.
-- **Edit a card locally** (text and category); revert edits to the built-in card.
-- **Export/import timestamped progress JSON**, including both ratings and local edits.
-- **Replay** beside **Reveal Answer**; no Slow Replay control.
+- **Listen first, reveal second:** Cantonese text-to-speech reads Chinese characters; the answer reveals Traditional Chinese, Jyutping, and English.
+- **Five confidence ratings:** Missed, Hard, Somewhat, Good, and Easy.
+- **22 categories** with Deck Category → Study Mode → Confidence filters.
+- **Vocabulary search** across English, Jyutping, and Chinese characters, including partial matches.
+- **Progress by Deck Category:** collapsible stacked bars showing your ratings and unreviewed cards.
+- **Replay** and **Reveal Answer** displayed together for convenient practice.
+- **Edit cards locally** and restore their built-in versions.
+- **Export/import progress JSON** to back up or move ratings and local edits between devices or app versions.
 
-## Important: progress and privacy
+## Your progress and privacy
 
-- The HTML **includes vocabulary but does not include your personal ratings**. Progress and edits are saved in that browser's `localStorage` (origin-specific).
-- **Export Progress** regularly and before upgrading, switching devices, or moving from a downloaded `file://` copy to a GitHub Pages URL. **Import Progress** on the new copy. A public website does **not** automatically synchronize progress between devices.
-- Importing a progress JSON replaces the currently loaded progress and imports any saved edits from that JSON. Back up the current JSON before importing another.
-- **Never commit your personal progress JSON** to a public GitHub repository unless you explicitly intend to publish it. `.gitignore` helps, but double-check uploads made through GitHub's web interface.
-- The audio engine and voice availability depend on browser/platform support. If there is no Cantonese voice, the app intentionally does not substitute an English or Mandarin voice.
+Your vocabulary is embedded in the HTML, but **your ratings and card edits are not**. They are saved locally in your browser's storage.
 
-## Repository structure
+- Your progress is **not synced automatically** between browsers, devices, or a locally downloaded file and any separately hosted copy.
+- Use **Export Progress** to save a JSON backup, then **Import Progress** on the device or newer app version where you want to continue.
+- **Importing progress can replace existing local data.** Export a backup from the destination first if it contains anything you want to keep.
+- Do **not** upload your personal progress JSON to a public repository unless you intend to share it.
+
+## Customize your own version using ChatGPT
+
+You can use ChatGPT to add vocabulary or modify the trainer without needing to write the code yourself.
+
+1. Download the [HTML app](downloads/cantonese_listening_trainer_v4_0.html), [master vocabulary CSV](downloads/cantonese_master_v4_0.csv), and [ChatGPT handoff guide](docs/CHATGPT_HANDOFF.md).
+2. Open a **new ChatGPT conversation** and upload all three files.
+3. Ask ChatGPT: **“Please read the handoff guide and use these files as the basis for my own Cantonese Listening Trainer. Help me add vocabulary or change features without breaking existing card IDs or progress compatibility.”**
+4. Describe the words or features you want to add. Ask for an updated standalone HTML, matching CSV, and a version number when you're ready.
+5. Export your progress JSON from your old version before opening/importing it in your updated copy.
+
+The handoff guide explains the data format, the 22 category names, card IDs, versioning, and testing expectations. **Each person's changes are independent**; editing your copy won't change the original repository.
+
+If you use GitHub, you can also **fork this repository** to keep your own versions. A fork is optional; you can simply download the files.
+
+## Repository files
 
 ```text
 cantonese-listening-trainer/
-├── index.html                              # App served by GitHub Pages; self-contained
-├── README.md                               # This public introduction
-├── .nojekyll                               # Serve static files as-is via GitHub Pages
-├── .gitignore                              # Exclude personal progress exports
+├── README.md                              # This guide
+├── index.html                             # App copy kept in the repository
 ├── downloads/
-│   ├── cantonese_listening_trainer_v4_0.html  # Portable, versioned offline download
-│   └── cantonese_master_v4_0.csv             # Versioned vocabulary source/export
+│   ├── cantonese_listening_trainer_v4_0.html  # Standalone app download
+│   └── cantonese_master_v4_0.csv             # Vocabulary CSV
 └── docs/
-    └── CHATGPT_HANDOFF.md                   # Instructions for personal ChatGPT maintenance
+    └── CHATGPT_HANDOFF.md                 # Guide for ChatGPT customization
 ```
 
-`index.html` and the versioned HTML download are deliberately identical for v4.0. Future releases should update both while retaining a versioned downloadable snapshot.
+The repository may also contain `.gitignore` and `.nojekyll` configuration files. **The app is distributed primarily as a downloadable HTML file; GitHub Pages hosting is not required.**
 
-## Publish on GitHub (no command line required)
+## Updates and versions
 
-1. Create a **new public repository** named `cantonese-listening-trainer` on GitHub. You do **not** need a GitHub Project (the separate task-board feature). One repository is sufficient.
-2. Download and **unzip** the GitHub-ready ZIP package. Upload the **contents** of the extracted folder, including `index.html`, `README.md`, `downloads/`, and `docs/`, to the **repository root** via **Add file → Upload files → Commit changes**. Do not upload just the ZIP if you want GitHub Pages to serve the app.
-3. In the repository, go to **Settings → Pages → Build and deployment**. Select **Deploy from a branch**, **main**, folder **/(root)**, then **Save**.
-4. Your website should become available at `https://YOUR_USERNAME.github.io/cantonese-listening-trainer/` after publication. Share this URL for online use.
-5. On your repo homepage, use **Releases → Draft a new release**; tag it `v4.0`. Attach the portable HTML and master CSV (and optionally a ZIP) as **release assets**. Share the release page for especially easy versioned downloads.
+New versions will include an updated HTML file and corresponding vocabulary CSV. Download the newer HTML, then import your most recent progress JSON. Previous versions can remain available in the `downloads/` folder or GitHub Releases.
 
-For current UI details see GitHub's official [file upload docs](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository), [Pages publishing docs](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), and [release docs](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
+## Attribution and reuse
 
-## Updating and customizing
+This vocabulary collection was assembled for language study and may include content adapted from earlier study decks. Please check redistribution rights before reusing third-party content. Review any card text for personal details before sharing it publicly.
 
-Read [docs/CHATGPT_HANDOFF.md](docs/CHATGPT_HANDOFF.md) for the recommended workflow, built-in app data format, stable IDs, category mapping, how to update **both** the HTML and master CSV, how progress import/export works, and testing requirements.
-
-For future releases: update `index.html`, put the matching versioned HTML and CSV in `downloads/`, update counts/links here, and attach files to a tagged GitHub Release. Keep prior releases available for users who prefer an older version.
-
-## Attribution and sharing
-
-This collection was assembled for language study and may include vocabulary adapted from earlier study decks. **Before making the repository public, confirm that you have the rights to redistribute the dataset and any third-party material included in it.** Review card content for personal details. No open-source license has been selected here; publishing code on GitHub by itself does not grant others a reuse license. If you want to invite modifications/forks, choose a license intentionally after reviewing your rights to both the code and vocabulary content.
+No open-source license has been selected for this repository. Public access to the files does not, by itself, grant broad rights to redistribute or modify them. If you plan to publish a fork or derivative, review the applicable permissions and consider an appropriate license.
