@@ -47,7 +47,7 @@ Your vocabulary is embedded in the HTML, but **your ratings and card edits are n
 
 You can use ChatGPT to add vocabulary or modify the trainer without needing to write the code yourself.
 
-1. Download the [HTML app](downloads/cantonese_listening_trainer_v4_0.html), [master vocabulary CSV](downloads/cantonese_master_v4_0.csv), and [ChatGPT handoff guide](docs/CHATGPT_HANDOFF.md).
+1. Download the [HTML file](downloads/cantonese_listening_trainer_v4_0.html), [master vocabulary CSV](downloads/cantonese_master_v4_0.csv), and [ChatGPT handoff guide](docs/CHATGPT_HANDOFF.md).
 2. Open a **new ChatGPT conversation** and upload all three files.
 3. Ask ChatGPT: **“Please read the handoff guide and use these files as the basis for my own Cantonese Listening Trainer. Help me add vocabulary or change features without breaking existing card IDs or progress compatibility.”**
 4. Describe the words or features you want to add. Ask for an updated standalone HTML, matching CSV, and a version number when you're ready.
