@@ -1,6 +1,6 @@
 # Cantonese Listening Trainer 🎧
 
-A free, **downloadable Cantonese listening flashcard app** for practicing everyday Hong Kong Cantonese. Version **4.0** contains **1,816 cards across 22 categories**, with Traditional Chinese characters, Jyutping, and English meanings.
+A free, **downloadable Cantonese listening flashcard app** for practicing everyday Hong Kong Cantonese. Version **4.1** contains **1,816 cards across 22 categories**, with Traditional Chinese characters, Jyutping, and English meanings.
 
 The app is a **single HTML file**. Download it, open it in a browser, listen to a word or sentence, reveal its meaning, and rate how well you understood it. **No account, server, installation, API key, or command line is required.** Audio playback requires a compatible Cantonese voice available to your browser/device.
 
