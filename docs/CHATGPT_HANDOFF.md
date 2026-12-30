@@ -1,6 +1,6 @@
-# ChatGPT Handoff Guide — Cantonese Listening Trainer v4.0
+# ChatGPT Handoff Guide — Cantonese Listening Trainer v4.1
 
-> **Purpose:** Upload this file, the **actual** `cantonese_listening_trainer_v4_0.html`, and `cantonese_master_v4_0.csv` into a new ChatGPT conversation so another learner can ask ChatGPT to **add vocabulary, correct cards, or update app features** without needing the earlier development chat.
+> **Purpose:** Upload this file, the **actual** `downloads/cantonese_listening_trainer.html`, and `downloads/cantonese_master.csv` (or the separately downloaded version-numbered personal equivalents) into a new ChatGPT conversation so another learner can ask ChatGPT to **add vocabulary, correct cards, or update app features** without needing the earlier development chat.
 >
 > **This document is guidance, not an automatic plugin or executable configuration.** ChatGPT must read the uploaded files, make the changes, and return **new downloadable files**. A new chat does not automatically know or update files stored in GitHub.
 
@@ -17,7 +17,7 @@ explicitly request a change. Keep the embedded HTML vocabulary synchronized
 with the updated master CSV. Never insert my personal progress JSON into the
 public app. When I provide new words, prepare them as a pending list and do not
 rebuild until I ask. When I request a rebuild, return a new versioned standalone
-HTML and a matching versioned master CSV; give a change summary and test report.
+HTML and a matching master CSV; give a change summary and test report.
 
 Let's begin with my requested vocabulary or feature changes.
 ```
@@ -27,13 +27,13 @@ For reliable continuation **within a ChatGPT Project**, put these three files in
 ## 2. Project identity and current baseline
 
 - Name: Cantonese Listening Trainer.
-- Release baseline: **v4.0**.
-- Built-in vocabulary: **1,816 cards**, grouped under **22 categories**.
+- Release baseline: **v4.1**.
+- Built-in vocabulary: **1,829 cards**, grouped under **22 categories**.
 - Input/output: a **self-contained single HTML file** (HTML, CSS, JavaScript, all embedded cards) and a matching, UTF-8 encoded **master CSV**.
 - Audio uses the browser's Web Speech API (`speechSynthesis`) with **Traditional Chinese characters** as text, not the romanized Jyutping. A compatible installed HK Cantonese voice is required; do not silently fall back to English/Mandarin.
-- Works as a locally opened HTML document when browser permissions/voices allow; also publishable using static GitHub Pages. No server and no API keys.
+- Works as a locally opened HTML document when browser permissions/voices allow; also distributable as a local HTML download (optionally publishable with static GitHub Pages). No server and no API keys.
 - All personal ratings and edit overrides are local to a user's browser/origin and can be backed up via timestamped JSON.
-- `index.html` is an identical copy for GitHub Pages. The downloadable versioned HTML lives in `downloads/`.
+- `index.html` is an identical copy of the latest app for repository convenience. GitHub Pages is optional and currently not required. The public app and CSV use stable filenames in `downloads/`; personal version-numbered HTML is separate.
 
 ## 3. Current user-facing behavior — preserve by default
 
@@ -46,6 +46,8 @@ For reliable continuation **within a ChatGPT Project**, put these three files in
 7. Collapsible **Progress by Deck Category**: stacked bars for every category, **light gray unreviewed** plus the five rating colors, and overall progress; recalculate after ratings, edits, progress import, and reset.
 8. Collapsible list of all 22 category names and the **How audio works** explanation near the bottom.
 9. **Export Progress** includes ratings and edits in a timestamped JSON. **Import Progress** loads a JSON backup. Never include personal rating data in a public release.
+10. Keep **Auto-play each new card** and **Reveal after audio** checkboxes together on their own playback-settings row; **Export Progress**, **Import Progress**, and **Reset** share a separate progress-actions row, which may wrap on narrow screens.
+11. Beneath a revealed answer, present **Category**, **Character confidence**, and **Last rating** on three distinct lines (preserve the `white-space:pre-line` CSS and newline joining).
 
 ## 4. Data model (inspect real source before edits)
 
@@ -64,11 +66,11 @@ const CARDS = [
     "confidence": "high",
     "note": ""
   }
-  // ... 1,816 existing cards in v4.0
+  // ... 1,829 existing cards in v4.1
 ];
 ```
 
-**Use the real v4.0 `CARDS` object as authoritative for the existing cards and IDs.** The sample above illustrates field names; don't copy it as a replacement deck.
+**Use the real v4.1 `CARDS` object as authoritative for the existing cards and IDs.** The sample above illustrates field names; don't copy it as a replacement deck.
 
 ### Master CSV
 
@@ -111,7 +113,7 @@ Preserve the existing names and internal IDs unless the user explicitly requests
 
 ### Ratings / edits / backups
 
-Existing browser keys in v4.0:
+Existing browser keys in v4.1:
 
 ```javascript
 const KEY = "cantonese_listening_trainer_v3";
@@ -132,7 +134,7 @@ Exported progress JSON has the outer structure:
 }
 ```
 
-The `progress` and `edits` objects are keyed by **stable card IDs**. The example intentionally simplifies internal rating values: **inspect the app's real code** before transforming them. **The JSON field `version: 3` is the backup-schema version, not the app's v4.0 release number**; don't change it without migration support.
+The `progress` and `edits` objects are keyed by **stable card IDs**. The example intentionally simplifies internal rating values: **inspect the app's real code** before transforming them. **The JSON field `version: 3` is the backup-schema version, not the app's v4.1 release number**; don't change it without migration support.
 
 Importing a progress backup replaces the current progress object; if `edits` exists, it also updates local edits. Recommend exporting an existing backup before every import. Browser `localStorage` is origin-specific; progress in `file://` and on GitHub Pages will not automatically match.
 
@@ -146,7 +148,7 @@ Importing a progress backup replaces the current progress object; if `edits` exi
 - Prefer **colloquial Hong Kong Cantonese**, natural examples, and accurate tones/characters. If the user provides a pronunciation variant, preserve their intended common reading and document alternatives separately when helpful.
 - One word and one example sentence are **separate cards only when requested**. Avoid duplicate standalone cards, but do not automatically remove meaningful sentence examples because the word appears inside a sentence.
 - Before building, check **both exact duplicates** and **semantic near-duplicates**, including existing sentence cards. Share duplicates/uncertain cases rather than silently discarding requested entries.
-- Append cards using **new, deterministic or random stable IDs** that cannot collide with existing IDs. **NEVER regenerate the existing 1,816 card IDs**. Never reorder IDs or strip rating-associated cards just because the text changed.
+- Append cards using **new, deterministic or random stable IDs** that cannot collide with existing IDs. **NEVER regenerate the existing 1,829 card IDs**. Never reorder IDs or strip rating-associated cards just because the text changed.
 - Update **embedded HTML `CARDS` and master CSV together**. A CSV-only update does not change what the app studies; the app does not automatically read the CSV.
 - When editing existing vocabulary, update its built-in HTML card and corresponding CSV row **without changing its ID**. Note: a user's locally saved edit override can supersede a corrected built-in value; explain that they may need to restore original on that card.
 - Keep card category totals, search results, and chart calculations in sync by updating the embedded source rather than hardcoding new totals everywhere.
@@ -158,7 +160,7 @@ Importing a progress backup replaces the current progress object; if `edits` exi
 - Preserve search/filter semantics, edit logic, ratings, local backups, and visual charts unless change is explicitly requested.
 - Keep UI ergonomic on small screens. Use existing design language; place controls in the requested order.
 - Avoid external JS/CSS or APIs that break offline use without the user's explicit consent.
-- Use a versioned app title and filename consistently (e.g. v4.1); keep the public `index.html` and versioned HTML identical.
+- Use a versioned app title and filename consistently (e.g. v4.1); keep the public `index.html` and downloadable HTML identical.
 - Do not embed private progress or secrets in HTML, CSV, README, or the GitHub repo.
 
 ## 7. Required checks before returning a rebuilt release
@@ -176,16 +178,16 @@ Importing a progress backup replaces the current progress object; if `edits` exi
 Recommended structure:
 
 ```text
-index.html                        # Website app; updated to current version
+index.html                        # Latest app copy; updated to current version
 README.md                         # Public introduction and links
-downloads/cantonese_listening_trainer_v4_0.html
-downloads/cantonese_master_v4_0.csv
+downloads/cantonese_listening_trainer.html
+downloads/cantonese_master.csv
 docs/CHATGPT_HANDOFF.md
 .nojekyll
 .gitignore
 ```
 
-For v4.1: produce new versioned files; update root `index.html`, public README links/counts, and this handoff guide's version/counts. Keep old releases downloadable through **GitHub Releases** even if the repository's `downloads/` directory only contains the latest version.
+For each new release: keep personal HTML version-numbered; publish the latest HTML and CSV under stable `downloads/` names; update `index.html`, README version/counts, and this handoff guide. Use **GitHub Releases** for optional historical versions.
 
 **Distribution options:** GitHub Pages URL for zero-install browser use; versioned HTML asset in a **GitHub Release** for offline use; CSV for data reuse; this guide for a fork/user-owned ChatGPT maintenance workflow. Avoid GitHub Projects: a standard repository is enough. GitHub does not automatically receive updates that ChatGPT creates; commit/push new files deliberately.
 
@@ -195,3 +197,7 @@ For v4.1: produce new versioned files; update root `index.html`, public README l
 - **Privacy:** do not distribute other learners' progress JSON, notes, or personal corrections without permission. Review the CSV for accidental personal content before publication.
 - **Quality:** historical cards can include unverified translations or Jyutping. Do not treat every inherited entry as automatically correct; correct verified errors in place while keeping the stable IDs.
 - **New chats:** never claim to have inspected files when they were not actually uploaded or opened. If the learner omits the app/CSV, ask for them before attempting a release build.
+
+## v4.1 design boundary
+
+This release deliberately does **not** include a “My Vocabulary” card-creation UI, vocabulary collection selector, login, or cloud synchronization. To add vocabulary, edit the source HTML and master CSV together (for example via ChatGPT using this guide), preserving card IDs and the JSON export/import behavior. The 1,829 built-in cards are shared in both the personal download and the GitHub distribution.
