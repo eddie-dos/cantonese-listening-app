@@ -1,14 +1,14 @@
 # Cantonese Listening Trainer 🎧
 
-A free, **downloadable Cantonese listening flashcard app** for practicing everyday Hong Kong Cantonese. Version **4.1** contains **1,816 cards across 22 categories**, with Traditional Chinese characters, Jyutping, and English meanings.
+A free, **downloadable Cantonese listening flashcard app** for practicing everyday Hong Kong Cantonese. Version **4.1** contains **1,829 cards across 22 categories**, with Traditional Chinese characters, Jyutping, and English meanings.
 
 The app is a **single HTML file**. Download it, open it in a browser, listen to a word or sentence, reveal its meaning, and rate how well you understood it. **No account, server, installation, API key, or command line is required.** Audio playback requires a compatible Cantonese voice available to your browser/device.
 
-The app and the vocabulary can be customizable using ChatGPT. One can upload the necessary files available in this repo to a ChatGPT conversation to update the app. There, you can change features, add new vocabulary words and phrases suited to your personal interests, and still maintain your progress. Please see **Customize your own version using ChatGPT** section below. 
+The app and the vocabulary can be customizable using ChatGPT. One can upload the necessary files available in this repo to a ChatGPT conversation to update the app. There, you can change features, add new vocabulary words and phrases suited to your personal interests, and still maintain your progress. Please see **Customize your own version using ChatGPT** section below.
 
 ## Download and start studying
 
-**[Download the Cantonese Listening Trainer (v4.0)](downloads/cantonese_listening_trainer_v4_0.html)**
+**[Download the Cantonese Listening Trainer (v4.1)](downloads/cantonese_listening_trainer.html)**
 
 1. Click the link above, then use GitHub's **Download raw file** button (or the download icon) to save the `.html` file.
 2. Open the downloaded HTML file in your browser. All vocabulary is already included.
@@ -20,7 +20,7 @@ The app and the vocabulary can be customizable using ChatGPT. One can upload the
 
 ### Other downloads
 
-- **[Master vocabulary CSV (v4.0)](downloads/cantonese_master_v4_0.csv)** — all 1,816 entries, with English, Jyutping, Chinese, and stable card IDs. This is for reference and customization; **you do not need to import it to use the app**.
+- **[Master vocabulary CSV (v4.1)](downloads/cantonese_master.csv)** — all 1,829 entries, with English, Jyutping, Chinese, and stable card IDs. This is for reference and customization; **you do not need to import it to use the app**.
 - **[ChatGPT customization and maintenance guide](docs/CHATGPT_HANDOFF.md)** — instructions for adding vocabulary, editing features, and safely creating your own version.
 
 ## Features
@@ -47,7 +47,7 @@ Your vocabulary is embedded in the HTML, but **your ratings and card edits are n
 
 You can use ChatGPT to add vocabulary or modify the trainer without needing to write the code yourself.
 
-1. Download the [HTML file](downloads/cantonese_listening_trainer_v4_0.html), [master vocabulary CSV](downloads/cantonese_master_v4_0.csv), and [ChatGPT handoff guide](docs/CHATGPT_HANDOFF.md).
+1. Download the [HTML file](downloads/cantonese_listening_trainer.html), [master vocabulary CSV](downloads/cantonese_master.csv), and [ChatGPT handoff guide](docs/CHATGPT_HANDOFF.md).
 2. Open a **new ChatGPT conversation** and upload all three files.
 3. Ask ChatGPT: **“Please read the handoff guide and use these files as the basis for my own Cantonese Listening Trainer. Help me add vocabulary or change features without breaking existing card IDs or progress compatibility.”**
 4. Describe the words or features you want to add. Ask for an updated standalone HTML, matching CSV, and a version number when you're ready.
@@ -64,8 +64,8 @@ cantonese-listening-trainer/
 ├── README.md                              # This guide
 ├── index.html                             # App copy kept in the repository
 ├── downloads/
-│   ├── cantonese_listening_trainer_v4_0.html  # Standalone app download
-│   └── cantonese_master_v4_0.csv             # Vocabulary CSV
+│   ├── cantonese_listening_trainer.html   # Standalone app download
+│   └── cantonese_master.csv               # Vocabulary CSV
 └── docs/
     └── CHATGPT_HANDOFF.md                 # Guide for ChatGPT customization
 ```
